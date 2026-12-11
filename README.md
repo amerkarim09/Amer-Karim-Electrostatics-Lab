@@ -1,31 +1,28 @@
 # Amer Karim - Electrostatics Lab
 
-The electrostatics part of the Thanawiya physics course as a working page: Coulomb's law between two
-charges, the field and the potential of a charge at a distance, the field and potential from two
-charges sitting on one line, the point where their field cancels, and the field between two plates
-with the force on a charge and the work of moving it.
+The electrostatic work that is easy to get wrong, as a working page: the point where the field of two
+charges cancels, the potential energy stored in a pair of charges, and the work needed to move a charge
+between two potentials. The plain Coulomb and field formulas are kept only as a short recap, because
+they have a fuller page of their own.
 
 Every number on the page comes from `lib.js`, the same file the test suite runs, so the page and the
 tests cannot drift apart.
 
 ## What it does
 
-- **Coulomb's law**: `F = k q1 q2 / r^2` with the charges in microcoulombs, the magnitude and whether
-  the pair pulls together or pushes apart, and the potential energy of the pair beside it.
-- **One charge at a distance**: the field `k q / r^2` in N/C and the potential `k q / r` in volts,
-  both signed where the sign matters.
-- **Two charges on a line**: the field at a point added as vectors with its direction (`+x` or `-x`),
-  and the potential at the same point added as plain numbers. The midpoint of a dipole comes out at
-  exactly zero potential, which is the check that the signs are being handled.
-- **The null point**: where the field of two charges cancels, between them for two of the same sign and
-  outside the pair on the weaker side for two of opposite signs, with the distance and which charge it
-  is measured from. Two equal and opposite charges are refused, because along that line the field never
-  reaches zero.
-- **Between the plates**: `E = V / d` with the gap in millimetres, the force `q E` on a charge sitting
-  there, and the work `q (V2 - V1)` of moving it between two potentials, which is positive whichever
-  direction a negative charge takes uphill.
-- Refusals: a charge of zero where a field or a force is wanted, a distance of zero or less, and a
-  point placed exactly on a charge, where the field and the potential are not defined.
+- **The null point**, first, because it is the question students actually lose marks on: where the field
+  of two charges cancels, between them for two of the same sign and outside the pair on the weaker side
+  for two of opposite signs, with the distance and which charge it is measured from. Two equal and
+  opposite charges are refused, because along that line the field never reaches zero.
+- **The potential energy of a pair**: `U = k q1 q2 / r`, negative for opposite charges, with the kind of
+  force and its size beside it.
+- **The work of moving a charge**: the potential of a fixed charge at two distances, then
+  `W = q (V2 - V1)`, so the answer is positive whichever direction a negative charge is pushed uphill.
+- **A short recap** of the Coulomb force, the field and the potential of one charge, with a link to
+  [Amer-Karim-Electricity-Calculator](https://amerkarim996.github.io/Amer-Karim-Electricity-Calculator/)
+  for the full treatment of fields and potentials from several charges.
+- Refusals: a charge of zero where a field or a force is wanted, a distance of zero or less, and a point
+  placed exactly on a charge, where the field and the potential are not defined.
 
 ## Run the tests
 

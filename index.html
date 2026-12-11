@@ -12,6 +12,7 @@ header h1{margin:0;font-size:1.25rem}
 header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
 main{max-width:920px;margin:0 auto;padding:18px}
 section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+section.lead{border-color:var(--accent)}
 h2{margin:0 0 10px;font-size:1.05rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
@@ -22,75 +23,63 @@ table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
 th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
 td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
 .err{color:var(--warn);font-weight:600}
-.law{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#f0f7fb;border-radius:8px;padding:10px;margin-top:10px;font-size:.95rem}
+.note{background:#f0f7fb;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:.9rem}
 footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+footer a{color:var(--accent)}
 </style>
 <header>
   <h1>Amer Karim — Electrostatics Lab</h1>
-  <p>قانون كولوم، شدة المجال والجهد على خط واحد، نقطة التعادل، والمجال بين لوحين</p>
+  <p>نقطة التعادل، وطاقة الوضع الكهربية، والشغل المبذول لنقل شحنة بين جهدين</p>
 </header>
 <main>
-<section>
-  <h2>1) قانون كولوم</h2>
-  <div class="grid">
-    <div><label for="q1">الشحنة الأولى (µC)</label><input id="q1" value="2"></div>
-    <div><label for="q2">الشحنة التانية (µC)</label><input id="q2" value="-3"></div>
-    <div><label for="r1">المسافة (m)</label><input id="r1" value="0.1"></div>
-  </div>
-  <p class="hint">F = k q₁ q₂ ÷ r²، و k = 8.99 × 10⁹.</p>
-  <p style="margin-top:12px"><button onclick="runForce()">احسب</button></p>
-  <div id="fout"></div>
-</section>
-
-<section>
-  <h2>2) المجال والجهد عند نقطة</h2>
-  <div class="grid">
-    <div><label for="q3">الشحنة (µC)</label><input id="q3" value="1"></div>
-    <div><label for="r2">المسافة (m)</label><input id="r2" value="0.5"></div>
-  </div>
-  <p class="hint">E = k q ÷ r² بوحدة N/C، و V = k q ÷ r بالفولت.</p>
-  <p style="margin-top:12px"><button onclick="runPoint()">احسب</button></p>
-  <div id="pout"></div>
-</section>
-
-<section>
-  <h2>3) المجال الكلي من شحنتين على خط</h2>
-  <div class="grid">
-    <div><label for="qa">الشحنة الأولى (µC)</label><input id="qa" value="1"></div>
-    <div><label for="xa">موضعها (m)</label><input id="xa" value="0"></div>
-    <div><label for="qb">الشحنة التانية (µC)</label><input id="qb" value="-1"></div>
-    <div><label for="xb">موضعها (m)</label><input id="xb" value="0.2"></div>
-    <div><label for="xp">النقطة (m)</label><input id="xp" value="0.1"></div>
-  </div>
-  <p class="hint">الإشارة الموجبة معناها إن المجال في اتجاه +x، والسالبة عكسه.</p>
-  <p style="margin-top:12px"><button onclick="runLine()">احسب</button></p>
-  <div id="lout"></div>
-</section>
-
-<section>
-  <h2>4) نقطة التعادل</h2>
+<section class="lead">
+  <h2>1) نقطة التعادل بين شحنتين</h2>
   <div class="grid">
     <div><label for="n1">الشحنة الأولى (µC)</label><input id="n1" value="1"></div>
     <div><label for="n2">الشحنة التانية (µC)</label><input id="n2" value="4"></div>
     <div><label for="sep">المسافة بينهم (m)</label><input id="sep" value="0.3"></div>
   </div>
-  <p class="hint">المجال بيصفّر بين شحنتين متشابهتين، وبره الشحنة الأصغر لو الشحنتين مختلفتين.</p>
+  <p class="hint">المجال بيصفّر بين شحنتين متشابهتين، وبره الشحنة الأصغر لو الشحنتين مختلفتين. شحنتين متساويتين ومتعاكستين ملهمش نقطة تعادل على الخط.</p>
   <p style="margin-top:12px"><button onclick="runNull()">احسب</button></p>
   <div id="nout"></div>
 </section>
 
-<section>
-  <h2>5) بين لوحين، والشغل المبذول</h2>
+<section class="lead">
+  <h2>2) طاقة الوضع الكهربية لزوج شحنات</h2>
   <div class="grid">
-    <div><label for="pv">فرق الجهد (V)</label><input id="pv" value="100"></div>
-    <div><label for="pg">المسافة بين اللوحين (mm)</label><input id="pg" value="20"></div>
-    <div><label for="pq">الشحنة (µC)</label><input id="pq" value="1"></div>
-    <div><label for="p1">الجهد الأول (V)</label><input id="p1" value="100"></div>
-    <div><label for="p2">الجهد الثاني (V)</label><input id="p2" value="300"></div>
+    <div><label for="q1">الشحنة الأولى (µC)</label><input id="q1" value="2"></div>
+    <div><label for="q2">الشحنة التانية (µC)</label><input id="q2" value="-3"></div>
+    <div><label for="r1">المسافة (m)</label><input id="r1" value="0.1"></div>
   </div>
-  <p class="hint">E = V ÷ d، والقوة F = q E، والشغل W = q (V₂ − V₁).</p>
-  <p style="margin-top:12px"><button onclick="runPlates()">احسب</button></p>
-  <div id="plout"></div>
+  <p class="hint">U = k q₁ q₂ ÷ r، وطاقة الوضع بتطلع سالبة لما الشحنتين مختلفتين لأنهم بينجذبوا لبعض.</p>
+  <p style="margin-top:12px"><button onclick="runEnergy()">احسب</button></p>
+  <div id="eout"></div>
+</section>
+
+<section class="lead">
+  <h2>3) الشغل المبذول لنقل شحنة بين جهدين</h2>
+  <div class="grid">
+    <div><label for="sq">الشحنة الثابتة (µC)</label><input id="sq" value="1"></div>
+    <div><label for="d1">المسافة الأولى (m)</label><input id="d1" value="0.5"></div>
+    <div><label for="d2">المسافة التانية (m)</label><input id="d2" value="0.25"></div>
+    <div><label for="mq">الشحنة المتحركة (µC)</label><input id="mq" value="2"></div>
+  </div>
+  <p class="hint">V = k q ÷ r عند كل مسافة، والشغل W = q (V₂ − V₁).</p>
+  <p style="margin-top:12px"><button onclick="runWork()">احسب</button></p>
+  <div id="wout"></div>
+</section>
+
+<section>
+  <h2>4) ملخص سريع: كولوم والمجال</h2>
+  <div class="grid">
+    <div><label for="rc1">الشحنة الأولى (µC)</label><input id="rc1" value="2"></div>
+    <div><label for="rc2">الشحنة التانية (µC)</label><input id="rc2" value="3"></div>
+    <div><label for="rr">المسافة (m)</label><input id="rr" value="0.1"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runRecap()">احسب</button></p>
+  <div id="rout"></div>
+  <div class="note">الصفحة الكاملة لقانون كولوم والمجال والجهد من عدة شحنات موجودة على
+    <a href="https://amerkarim996.github.io/Amer-Karim-Electricity-Calculator/">Amer-Karim-Electricity-Calculator</a>.</div>
 </section>
 <footer>Amer Karim · الكهربية الساكنة · الشحنات بالميكروكولوم والمسافات بالمتر</footer>
 </main>
@@ -102,38 +91,6 @@ function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">'
 function num(x, d) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: d === undefined ? 6 : d }); }
 function v(id) { return document.getElementById(id).value; }
 
-function runForce() {
-  try {
-    var f = ElectrostaticsLab.force(v('q1'), v('q2'), v('r1'));
-    show('fout', [
-      row('القوة (N)', num(f.magnitude)),
-      row('نوع القوة', f.attractive ? 'تجاذب' : 'تنافر'),
-      row('طاقة الوضع للزوج (J)', num(ElectrostaticsLab.potentialEnergy(v('q1'), v('q2'), v('r1'))))
-    ]);
-  } catch (e) { fail('fout', e); }
-}
-
-function runPoint() {
-  try {
-    show('pout', [
-      row('شدة المجال E (N/C)', num(ElectrostaticsLab.field(v('q3'), v('r2')))),
-      row('الجهد V (فولت)', num(ElectrostaticsLab.potential(v('q3'), v('r2'))))
-    ]);
-  } catch (e) { fail('pout', e); }
-}
-
-function runLine() {
-  try {
-    var charges = [{ q: v('qa'), x: v('xa') }, { q: v('qb'), x: v('xb') }];
-    var e = ElectrostaticsLab.netFieldOnLine(charges, v('xp'));
-    show('lout', [
-      row('المجال الكلي (N/C)', num(e)),
-      row('اتجاهه', e === 0 ? 'مفيش مجال، النقطة دي متعادلة' : (e > 0 ? 'ناحية +x' : 'ناحية −x')),
-      row('الجهد الكلي (فولت)', num(ElectrostaticsLab.netPotentialOnLine(charges, v('xp'))))
-    ]);
-  } catch (e) { fail('lout', e); }
-}
-
 function runNull() {
   try {
     var n = ElectrostaticsLab.nullPoint(v('n1'), v('n2'), v('sep'));
@@ -144,15 +101,37 @@ function runNull() {
   } catch (e) { fail('nout', e); }
 }
 
-function runPlates() {
+function runEnergy() {
   try {
-    var e = ElectrostaticsLab.plateField(v('pv'), v('pg'));
-    show('plout', [
-      row('شدة المجال بين اللوحين (V/m)', num(e)),
-      row('القوة على الشحنة (N)', num(ElectrostaticsLab.forceInField(v('pq'), e))),
-      row('الشغل المبذول (J)', num(ElectrostaticsLab.workDone(v('pq'), v('p1'), v('p2'))))
+    var u = ElectrostaticsLab.potentialEnergy(v('q1'), v('q2'), v('r1'));
+    show('eout', [
+      row('طاقة الوضع (J)', num(u)),
+      row('نوع القوة', Number(v('q1')) * Number(v('q2')) < 0 ? 'تجاذب' : 'تنافر'),
+      row('القوة (N)', num(ElectrostaticsLab.force(v('q1'), v('q2'), v('r1')).magnitude))
     ]);
-  } catch (e) { fail('plout', e); }
+  } catch (e) { fail('eout', e); }
+}
+
+function runWork() {
+  try {
+    var v1 = ElectrostaticsLab.potential(v('sq'), v('d1'));
+    var v2 = ElectrostaticsLab.potential(v('sq'), v('d2'));
+    show('wout', [
+      row('الجهد عند المسافة الأولى (V)', num(v1)),
+      row('الجهد عند المسافة التانية (V)', num(v2)),
+      row('الشغل المبذول (J)', num(ElectrostaticsLab.workDone(v('mq'), v1, v2)))
+    ]);
+  } catch (e) { fail('wout', e); }
+}
+
+function runRecap() {
+  try {
+    show('rout', [
+      row('القوة (N)', num(ElectrostaticsLab.force(v('rc1'), v('rc2'), v('rr')).magnitude)),
+      row('المجال عند المسافة (N/C)', num(ElectrostaticsLab.field(v('rc1'), v('rr')))),
+      row('الجهد عند المسافة (V)', num(ElectrostaticsLab.potential(v('rc1'), v('rr'))))
+    ]);
+  } catch (e) { fail('rout', e); }
 }
 </script>
 </html>
