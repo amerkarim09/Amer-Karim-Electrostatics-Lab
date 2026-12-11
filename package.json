@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-electrostatics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electrostatics: Coulomb's law, the field and potential on a line, the null point, plates and the work of moving a charge, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
